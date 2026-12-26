@@ -31,7 +31,7 @@ Core rules that apply everywhere:
 - **Simple, direct code** beats generic architecture. Do not create an
   abstraction, custom hook or new file without a concrete need.
 - If it is not clear whether the project is a single landing page or something
-  with several pages, **ask before creating the structure** — that answer
+  with several pages, **ask before creating the structure** - that answer
   decides between Vite and Next.js.
 
 ## Decision table
@@ -40,7 +40,7 @@ Core rules that apply everywhere:
 | --- | --- |
 | Single landing page | **Vite** + React + TypeScript + styled-components |
 | Project with several pages | **Next.js with Pages Router** + React + TypeScript + styled-components |
-| Mobile app (APK) | **Capacitor** shell (Anderson may call it "Composer" — he means Capacitor) + **PWA, offline-first** |
+| Mobile app (APK) | **Capacitor** shell (Anderson may call it "Composer" - he means Capacitor) + **PWA, offline-first** |
 | Desktop software (Windows/macOS/Linux) | **Pake** wrapping the web app |
 
 Notes:
@@ -50,10 +50,10 @@ Notes:
 - Pake only produces desktop builds (macOS/Windows/Linux); it does not generate
   an APK. Android is always Capacitor.
 - A real installable APK is preferred over asking end users to install a PWA
-  manually — people without technical knowledge struggle with PWA installation.
+  manually - people without technical knowledge struggle with PWA installation.
   The PWA still matters as the offline-first layer of the web app itself.
 
-## Stack 1 — Landing page (Vite)
+## Stack 1 - Landing page (Vite)
 
 For a single-page site: Vite + React + TypeScript + styled-components.
 
@@ -77,7 +77,7 @@ index.html
 - Global CSS variables are defined once in the global style (see "Global CSS
   variables").
 
-## Stack 2 — Multi-page project (Next.js, Pages Router)
+## Stack 2 - Multi-page project (Next.js, Pages Router)
 
 For anything with several pages: Next.js **Pages Router** + React + TypeScript
 + styled-components.
@@ -102,10 +102,10 @@ public/
   CSS per page.
 - Internal navigation uses `next/link`.
 
-## Stack 3 — Mobile (Capacitor + PWA, offline-first)
+## Stack 3 - Mobile (Capacitor + PWA, offline-first)
 
 - **Capacitor** produces the Android APK. Anderson sometimes calls it
-  "Composer" — that always means Capacitor.
+  "Composer" - that always means Capacitor.
 - The web app is also a **PWA with offline-first behavior**, so it keeps
   working without a connection.
 - Reference implementation: `app-pakehub`, where Android is a Capacitor shell
@@ -121,21 +121,21 @@ public/
 - An offline/error screen path (`server.errorPath`) covers the no-connection
   case in the shell.
 
-## Stack 4 — Desktop software (Pake)
+## Stack 4 - Desktop software (Pake)
 
 - **Pake** wraps the web app into desktop installers for Windows, macOS and
   Linux. Reference implementation: `app-pakehub` (Pake desktop builds driven
   by GitHub Actions workflows, e.g. `build-app.yaml` / `orchestrator.yaml`).
 - Build workflows for installers/APKs are **manual only** (`workflow_dispatch`),
-  never triggered on every commit — full builds are slow and expensive.
+  never triggered on every commit - full builds are slow and expensive.
 - **Downloads:** built binaries are committed back into the repository under
   `src/download/`, mirrored in `public/download/` so the site can serve them,
   and the download links in the UI point at those files. When a new version is
   published, verify every download link (Windows/macOS/Linux/Android) points
-  at the current version — stale version links are a recurring bug.
+  at the current version - stale version links are a recurring bug.
 - No full build and no release without Anderson explicitly asking for one.
 - A release should exist even if some app/platform build fails, simply without
-  the link for whatever failed — never pass off an old asset as the new one.
+  the link for whatever failed - never pass off an old asset as the new one.
 
 ## styled-components rules
 
@@ -264,7 +264,7 @@ And the JSX uses that single root, with everything inside it:
   (`h1`, `p`, `a`, `img`, `button`, `span`, `li`, `table`). No Tailwind-style
   utility classes, no BEM.
 - **Media query inside the selector it changes**, right after that selector's
-  base properties — not in a separate block at the end of the file. The most
+  base properties - not in a separate block at the end of the file. The most
   used breakpoints are `1024px` and `768px`; adjust when the component needs a
   different cut.
 - **Colors via global CSS variables** (see next section). Do not scatter raw
@@ -272,7 +272,7 @@ And the JSX uses that single root, with everything inside it:
   a need.
 - **Sizes in `rem`** for spacing and font size, with `%` and `max-width` for
   widths that must shrink. Avoid large fixed widths without `max-width: 100%`
-  and fixed heights on blocks containing text — that is what breaks on smaller
+  and fixed heights on blocks containing text - that is what breaks on smaller
   screens.
 - **States nested with `&`**: `&:hover`, `&:nth-child(even)`, etc., inside the
   selector that owns the state.
@@ -529,7 +529,7 @@ and referenced everywhere as `var(--...)`. The standard set:
 - Every component is born responsive: check at least desktop, tablet (around
   `768px`) and small phone (around `360px` and `320px`).
 - Container width is `width` with `max-width`, or `width: min(<value>, 100%)`
-  — never a fixed value wider than the screen. A flex child containing text
+  - never a fixed value wider than the screen. A flex child containing text
   gets `flex: 1` and `min-width: 0` so it can shrink instead of overflowing
   its parent.
 - No fixed height on a block with wrapping text: use `height: auto` and let
@@ -566,7 +566,7 @@ Removed: <item>
 
 Every new project gets `.github/workflows/bun-update.yaml`, **identical** to
 the one in the existing repositories (check an existing repo before writing
-it — same file name, same configuration). It is the module Anderson's update
+it - same file name, same configuration). It is the module Anderson's update
 script reads to update dependencies automatically (with Bun):
 
 ```yaml
@@ -598,7 +598,7 @@ jobs:
 
 - Web projects deploy on **Vercel**, from the repository's main branch.
 - Before reporting a change as done, verify it is actually live and correct in
-  production (open the deployed page/URL and check the real content) — a
+  production (open the deployed page/URL and check the real content) - a
   successful push is not proof the deploy served the new version.
 - User-facing links always use the project's real domain, never the raw
   `*.vercel.app` preview/production URL.
@@ -615,7 +615,7 @@ Before creating or changing code in one of Anderson's projects:
 - [ ] Mobile? Capacitor (a.k.a. "Composer") for the APK + offline-first PWA.
       Desktop? Pake. Never expect Pake to produce an APK.
 - [ ] Bun as package manager.
-- [ ] styled-components only — no Tailwind/CSS Modules/Sass/UI kits without a
+- [ ] styled-components only - no Tailwind/CSS Modules/Sass/UI kits without a
       real need or explicit request.
 - [ ] Exactly one styled root per component/page, named `<Name>Details`, with
       all internal CSS nested in cascade mirroring the JSX. No per-part styled
